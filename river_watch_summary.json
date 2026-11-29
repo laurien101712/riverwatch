@@ -1,0 +1,186 @@
+{
+  "source": "Open-Meteo Flood API (GloFAS v4), https://open-meteo.com, CC BY 4.0",
+  "period": "2016-01-01 to 2025-12-31",
+  "percentile_method": "pandas quantile, linear interpolation, all daily values in period",
+  "cell_rule": "nearest cell to town centre with mean flow >= 50% of the largest of 9 cells (0.05 deg grid)",
+  "event_rule": "run of consecutive days >= p99, 1 Oct-31 Mar, winters 2016/17-2024/25",
+  "computed": "2026-11-28",
+  "towns": {
+    "Clonmel": {
+      "river": "Suir",
+      "lat": 52.375,
+      "lon": -7.724991,
+      "mean_m3s": 28.4,
+      "p95_m3s": 66.3,
+      "p99_m3s": 107.9,
+      "events_by_winter": {
+        "2016/17": 0,
+        "2017/18": 0,
+        "2018/19": 0,
+        "2019/20": 2,
+        "2020/21": 3,
+        "2021/22": 2,
+        "2022/23": 1,
+        "2023/24": 2,
+        "2024/25": 1
+      },
+      "events_total": 11,
+      "events_first_four": 2,
+      "events_last_four": 6
+    },
+    "Fermoy": {
+      "river": "Blackwater",
+      "lat": 52.125,
+      "lon": -8.324997,
+      "mean_m3s": 24.7,
+      "p95_m3s": 58.8,
+      "p99_m3s": 95.2,
+      "events_by_winter": {
+        "2016/17": 0,
+        "2017/18": 0,
+        "2018/19": 0,
+        "2019/20": 1,
+        "2020/21": 3,
+        "2021/22": 0,
+        "2022/23": 1,
+        "2023/24": 2,
+        "2024/25": 3
+      },
+      "events_total": 10,
+      "events_first_four": 1,
+      "events_last_four": 6
+    },
+    "Mallow": {
+      "river": "Blackwater",
+      "lat": 52.125,
+      "lon": -8.624985,
+      "mean_m3s": 18.5,
+      "p95_m3s": 44.6,
+      "p99_m3s": 71.3,
+      "events_by_winter": {
+        "2016/17": 1,
+        "2017/18": 0,
+        "2018/19": 0,
+        "2019/20": 1,
+        "2020/21": 3,
+        "2021/22": 1,
+        "2022/23": 1,
+        "2023/24": 3,
+        "2024/25": 3
+      },
+      "events_total": 13,
+      "events_first_four": 2,
+      "events_last_four": 8
+    },
+    "Bandon": {
+      "river": "Bandon",
+      "lat": 51.725006,
+      "lon": -8.774994,
+      "mean_m3s": 7.2,
+      "p95_m3s": 19.2,
+      "p99_m3s": 34.4,
+      "events_by_winter": {
+        "2016/17": 0,
+        "2017/18": 1,
+        "2018/19": 0,
+        "2019/20": 1,
+        "2020/21": 2,
+        "2021/22": 0,
+        "2022/23": 0,
+        "2023/24": 3,
+        "2024/25": 5
+      },
+      "events_total": 12,
+      "events_first_four": 2,
+      "events_last_four": 8
+    },
+    "Enniscorthy": {
+      "river": "Slaney",
+      "lat": 52.525,
+      "lon": -6.574997,
+      "mean_m3s": 13.5,
+      "p95_m3s": 29.9,
+      "p99_m3s": 52.4,
+      "events_by_winter": {
+        "2016/17": 0,
+        "2017/18": 1,
+        "2018/19": 0,
+        "2019/20": 1,
+        "2020/21": 1,
+        "2021/22": 0,
+        "2022/23": 0,
+        "2023/24": 2,
+        "2024/25": 2
+      },
+      "events_total": 7,
+      "events_first_four": 2,
+      "events_last_four": 4
+    },
+    "Ennis": {
+      "river": "Fergus",
+      "lat": 52.825005,
+      "lon": -9.024994,
+      "mean_m3s": 13.1,
+      "p95_m3s": 31.1,
+      "p99_m3s": 45.4,
+      "events_by_winter": {
+        "2016/17": 1,
+        "2017/18": 0,
+        "2018/19": 1,
+        "2019/20": 5,
+        "2020/21": 1,
+        "2021/22": 0,
+        "2022/23": 3,
+        "2023/24": 5,
+        "2024/25": 1
+      },
+      "events_total": 17,
+      "events_first_four": 7,
+      "events_last_four": 9
+    },
+    "Athlone": {
+      "river": "Shannon",
+      "lat": 53.425003,
+      "lon": -7.974991,
+      "mean_m3s": 76.2,
+      "p95_m3s": 142.4,
+      "p99_m3s": 186.7,
+      "events_by_winter": {
+        "2016/17": 0,
+        "2017/18": 0,
+        "2018/19": 0,
+        "2019/20": 1,
+        "2020/21": 0,
+        "2021/22": 0,
+        "2022/23": 0,
+        "2023/24": 0,
+        "2024/25": 0
+      },
+      "events_total": 1,
+      "events_first_four": 1,
+      "events_last_four": 0
+    },
+    "Carrick-on-Shannon": {
+      "river": "Shannon",
+      "lat": 53.925003,
+      "lon": -8.074997,
+      "mean_m3s": 27.4,
+      "p95_m3s": 62.2,
+      "p99_m3s": 88.8,
+      "events_by_winter": {
+        "2016/17": 0,
+        "2017/18": 1,
+        "2018/19": 1,
+        "2019/20": 2,
+        "2020/21": 5,
+        "2021/22": 1,
+        "2022/23": 1,
+        "2023/24": 0,
+        "2024/25": 1
+      },
+      "events_total": 12,
+      "events_first_four": 4,
+      "events_last_four": 3
+    }
+  }
+}
