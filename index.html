@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,6 +25,7 @@
   .ask input { flex:1; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:6px; }
   #answer { white-space:pre-wrap; margin-top:12px; }
   .q { color:var(--muted); font-style:italic; margin-top:14px; }
+  .ans-h { font-weight:700; color:var(--accent); border-bottom:1px solid var(--line); margin:12px 0 4px; padding-bottom:2px; white-space:normal; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
   th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--muted); font-weight:600; }
@@ -361,8 +363,19 @@ function parseWhatIf(q, towns) {
 // 4. SHOW the working
 // ============================================================
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
-// Light formatting: **bold** only; everything else stays plain, escaped text
-const fmtAnswer = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/^#+\s*/gm, "");
+// Answer formatting: section labels become headings, stated levels get a coloured dot.
+// Done in code (not by the AI) so it looks the same every time.
+const LEVEL_DOT = { normal: "🟢", standby: "🟠", barriers: "🔴" };
+const addLevelDots = l => l.replace(
+  /(^|[:→(]\s*|\b(?:at|to|is|are|stays?|remains?|moves?|goes|go|from)\s+)(Normal|Standby|Barriers|NORMAL|STANDBY|BARRIERS)\b(?!\s+(?:lines?|measures?|level))/g,
+  (m, pre, w) => `${pre}${LEVEL_DOT[w.toLowerCase()]} ${w}`);
+const fmtAnswer = t => esc(t).split("\n").map(line => {
+  let l = line.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/^#+\s*/, "");
+  const plain = l.replace(/<\/?strong>/g, "").trim();
+  const isHeading = plain.length <= 70 && !/[.!?]$/.test(plain) &&
+    (/^[A-Z][^.!?]*:$/.test(plain) || /^<strong>[^<]+<\/strong>:?$/.test(l.trim()));
+  return isHeading ? `<div class="ans-h">${plain.replace(/:$/, "")}</div>` : addLevelDots(l);
+}).join("\n").replace(/<\/div>\n/g, "</div>");
 const fmtTime = iso => iso ? new Date(iso).toLocaleString("en-IE", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Dublin" }) : "n/a";
 
 function render(d, plan) {
@@ -374,7 +387,7 @@ function render(d, plan) {
   const head = `<tr><th>Town</th><th>Level</th><th>Forecast (today, +1, +2) m³/s</th><th>Peak used</th><th>95th / 99th</th><th>Warnings</th><th>Action</th></tr>`;
   const body = plan.towns.map(o => `<tr>
     <td><strong>${esc(o.town)}</strong><br><span class="small">${esc(o.river)}, ${esc(o.counties.join(" + "))}</span></td>
-    <td><span class="lvl ${o.levelName}">${o.levelName}</span></td>
+    <td><span class="lvl ${o.levelName}">${({ Normal: "🟢 ", Standby: "🟠 ", Barriers: "🔴 " })[o.levelName] || ""}${o.levelName}</span></td>
     <td>${o.forecastDays ? o.forecastDays.map(x => `${esc(x.date.slice(5))}: ${x.flow == null ? "n/a" : x.flow.toFixed(1)}`).join("<br>") : "n/a"}</td>
     <td>${o.peak == null ? "n/a" : o.peak.toFixed(1)}${o.rehearsal.some(r => r.startsWith("flow")) ? '<span class="rehearsal">rehearsal</span>' : ""}</td>
     <td>${o.p95} / ${o.p99}</td>
