@@ -361,6 +361,8 @@ function parseWhatIf(q, towns) {
 // 4. SHOW the working
 // ============================================================
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+// Light formatting: **bold** only; everything else stays plain, escaped text
+const fmtAnswer = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/^#+\s*/gm, "");
 const fmtTime = iso => iso ? new Date(iso).toLocaleString("en-IE", { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Dublin" }) : "n/a";
 
 function render(d, plan) {
@@ -420,7 +422,8 @@ async function ask(question) {
       body: JSON.stringify({ question, context, history: chatHistory }) });
     chatHistory.push({ role: "user", content: question }, { role: "assistant", content: res.answer });
     chatHistory = chatHistory.slice(-6);
-    answer.innerHTML = `<div class="q">${esc(question)}</div>` + esc(res.answer) + answer.innerHTML.replace(/^/, "<hr>");
+    const cut = res.stop_reason === "max_tokens" ? `<p class="err">⚠ This answer was cut short (length limit). Ask a narrower question.</p>` : "";
+    answer.innerHTML = `<div class="q">${esc(question)}</div>` + fmtAnswer(res.answer) + cut + (answer.innerHTML ? "<hr>" + answer.innerHTML : "");
     status.textContent = res.usage ? `Model ${res.model} · ${res.usage.input_tokens} tokens in, ${res.usage.output_tokens} out` : "";
   } catch (e) {
     status.innerHTML = `<span class="err">⚠ ${esc(e.message)}</span>`;
